@@ -181,7 +181,3 @@ uvicorn main:app --host 0.0.0.0 --port $PORT
 | Icons | Lucide React |
 
 ---
-
-## 📝 License
-
-MIT — Built for enterprise retail intelligence.
