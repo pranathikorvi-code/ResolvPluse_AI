@@ -1,0 +1,450 @@
+
+
+The document should contain:
+
+* ✅ Staffing issues
+* ✅ Inventory shortages
+* ✅ Cash discrepancies
+* ✅ Safety incidents
+* ✅ Customer complaints
+* ✅ Delivery delays
+* ✅ Compliance issues
+* ✅ Equipment failures
+* ✅ Sales data
+* ✅ Foot traffic
+* ✅ Manager notes
+* ✅ Action items
+* ✅ Timeline of events
+
+That way, your dashboard has something meaningful to extract and display in every section.
+
+---
+
+# Sample Enterprise Store Operations Report
+
+Copy the following into **Microsoft Word** or **Google Docs**, then export it as **Store_Operations_Report.pdf**.
+
+---
+
+
+## Daily Operations & Incident Report
+
+**Date:** 12 August 2025
+
+**Store ID:** MGH-204
+
+**Store Manager:** Ravi Kumar
+
+**Regional Manager:** Priya Sharma
+
+---
+
+# Executive Summary
+
+Today's operations experienced several disruptions affecting staffing, inventory, customer experience, and financial reconciliation. Peak foot traffic exceeded expected capacity during evening hours, causing checkout congestion and customer complaints. Inventory shortages were identified in multiple high-demand categories, and a delivery delay impacted shelf replenishment. A cash reconciliation discrepancy requires investigation.
+
+---
+
+# Staffing Report
+
+Morning Shift
+
+Scheduled Employees: 18
+
+Present: 16
+
+Absent:
+
+* Anita Rao
+* Deepak Reddy
+
+Evening Shift
+
+Scheduled Employees: 22
+
+Present: 20
+
+Uncovered Shift:
+
+Cashier Counter 4 remained unmanned between 6:15 PM and 7:00 PM.
+
+Employee Overtime
+
+Rahul worked 13 hours.
+
+Sneha worked 11.5 hours.
+
+Possible overtime compliance violation.
+
+---
+
+# Inventory Report
+
+Critical Stock
+
+Milk
+
+Current Stock: 8
+
+Minimum Required: 50
+
+Status: LOW
+
+Rice Bags
+
+Current Stock: 12
+
+Minimum Required: 30
+
+Status: LOW
+
+Cooking Oil
+
+Current Stock: 6
+
+Status: CRITICAL
+
+Eggs
+
+Out of Stock
+
+Chocolate
+
+Out of Stock
+
+Soft Drinks
+
+Only 5 cartons remaining.
+
+Supplier delivery delayed.
+
+---
+
+# Delivery Report
+
+Supplier:
+
+FreshFoods Distribution
+
+Expected Arrival
+
+8:30 AM
+
+Actual Arrival
+
+1:45 PM
+
+Delay
+
+5 Hours 15 Minutes
+
+Cause
+
+Vehicle breakdown.
+
+Affected Categories
+
+Milk
+
+Vegetables
+
+Frozen Foods
+
+---
+
+# Financial Report
+
+Cash Register 3
+
+Expected Closing Balance
+
+₹84,250
+
+Actual Balance
+
+₹81,900
+
+Cash Variance
+
+₹2,350 Short
+
+Requires immediate investigation.
+
+Refund Transactions
+
+14
+
+Manual Overrides
+
+7
+
+High manual override count detected.
+
+---
+
+# Customer Complaints
+
+Complaint 1
+
+Customer slipped near dairy aisle due to water leakage.
+
+No major injury reported.
+
+Complaint 2
+
+Long checkout queue.
+
+Waiting time exceeded 18 minutes.
+
+Complaint 3
+
+Unavailable products.
+
+Complaint 4
+
+Incorrect pricing on promotional item.
+
+---
+
+# Safety Incidents
+
+Incident
+
+Water leakage near refrigerator section.
+
+Severity
+
+High
+
+Corrective Action
+
+Area temporarily closed.
+
+Cleaning staff dispatched.
+
+Warning signs installed.
+
+---
+
+# Equipment Status
+
+Freezer Unit F-03
+
+Temperature exceeded threshold.
+
+Possible compressor issue.
+
+Billing Counter Printer
+
+Paper feed failure.
+
+Barcode Scanner Counter 6
+
+Intermittent scanning failure.
+
+---
+
+# Compliance Report
+
+Two employees exceeded weekly overtime policy.
+
+Safety inspection overdue by three days.
+
+Emergency exit partially blocked by stock pallets.
+
+Corrective action required within 24 hours.
+
+---
+
+# Sales Summary
+
+Total Customers
+
+1,842
+
+Peak Hour
+
+6 PM to 8 PM
+
+Highest Selling Category
+
+Beverages
+
+Lowest Selling Category
+
+Stationery
+
+Total Revenue
+
+₹12,48,600
+
+Average Basket Size
+
+₹678
+
+---
+
+# Foot Traffic
+
+09:00
+
+120
+
+10:00
+
+155
+
+11:00
+
+210
+
+12:00
+
+340
+
+01:00
+
+415
+
+02:00
+
+390
+
+03:00
+
+280
+
+04:00
+
+360
+
+05:00
+
+520
+
+06:00
+
+640
+
+07:00
+
+710
+
+08:00
+
+655
+
+09:00
+
+420
+
+---
+
+# Manager Notes
+
+Immediate replenishment required for milk, eggs, and cooking oil.
+
+Investigate cash shortage before next shift.
+
+Repair freezer before product loss occurs.
+
+Schedule additional cashier during evening peak hours.
+
+Conduct emergency safety inspection tomorrow morning.
+
+Review overtime policy with HR.
+
+Monitor supplier delays.
+
+---
+
+# Recommended Actions
+
+Increase staffing during evening rush.
+
+Order emergency inventory.
+
+Repair refrigeration unit.
+
+Audit cash register.
+
+Complete compliance inspection.
+
+Improve checkout efficiency.
+
+Review supplier contract.
+
+---
+
+# Expected Dashboard Output
+
+Your application should generate:
+
+## Executive Summary
+
+Today's operations experienced staffing shortages, inventory depletion, financial discrepancies, compliance violations, and customer service issues requiring immediate management attention.
+
+---
+
+## Critical Alerts
+
+* Cash shortage ₹2,350
+* Slip and fall incident
+* Cooking oil critical stock
+* Eggs out of stock
+* Delivery delayed
+* Overtime violation
+* Emergency exit blocked
+* Freezer malfunction
+
+---
+
+## Operational Insights
+
+* Peak traffic: 7 PM
+* Highest sales: Beverages
+* Long checkout queues
+* Inventory depletion
+* Delivery bottleneck
+
+---
+
+## AI Action Plan
+
+Priority 1
+
+Repair freezer.
+
+Priority 2
+
+Investigate cash variance.
+
+Priority 3
+
+Replenish inventory.
+
+Priority 4
+
+Assign additional cashier.
+
+Priority 5
+
+Complete compliance inspection.
+
+---
+
+## Charts
+
+* Foot Traffic Line Chart
+* Inventory Status Bar Chart
+* Risk Severity Pie Chart
+* Sales Category Chart
+* Staffing Availability Chart
+* Incident Timeline
+* KPI Cards (Revenue, Customers, Alerts, Compliance Score)
+
+---
+
+### Why this is ideal
+
+This single report contains enough structured information to light up almost every feature of your application. If your upload, parsing, and dashboard logic are working, you'll immediately see whether each component is responding correctly. It also makes for a compelling live demo because judges can trace dashboard insights back to specific details in the uploaded report.

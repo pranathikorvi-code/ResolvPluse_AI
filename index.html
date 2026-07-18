@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ResolvPulse AI — Operational Command Center</title>
+    <meta name="description"
+        content="ResolvPulse AI: Operational intelligence dashboard for grocery vendors in Medak, Telangana." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <!-- PDF.js for client-side text extraction -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <span class="brand-logo">⚡</span>
+                <div class="brand-text">
+                    <h1 class="brand-name">ResolvPulse <span class="brand-tag">AI</span></h1>
+                    <p class="brand-subtitle">Operational Command Center</p>
+                </div>
+            </div>
+            <div class="header-meta">
+                <span class="location-badge">📍 Medak, Telangana</span>
+                <span class="status-badge">
+                    <span class="status-dot"></span>
+                    System Active
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== TAB NAVIGATION ===== -->
+    <nav class="tab-nav" role="tablist" aria-label="Dashboard sections">
+        <div class="tab-nav-inner">
+            <button class="tab-btn active" id="tab-ingestion" role="tab" aria-selected="true"
+                aria-controls="panel-ingestion" data-tab="ingestion">
+                <span class="tab-icon">📂</span> Data Ingestion
+            </button>
+            <button class="tab-btn" id="tab-insights" role="tab" aria-selected="false" aria-controls="panel-insights"
+                data-tab="insights">
+                <span class="tab-icon">📊</span> Operational Insights
+                <span class="tab-badge" id="insights-badge" hidden></span>
+            </button>
+            <button class="tab-btn" id="tab-traffic" role="tab" aria-selected="false" aria-controls="panel-traffic"
+                data-tab="traffic">
+                <span class="tab-icon">📈</span> Foot Traffic Analytics
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== WORKSPACE ===== -->
+    <main class="workspace">
+
+        <!-- ── TAB 1: Data Ingestion ── -->
+        <section class="tab-panel active" id="panel-ingestion" role="tabpanel" aria-labelledby="tab-ingestion">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title"><span class="panel-icon">📂</span> Raw Operational Input</h2>
+                    <p class="panel-description">Upload a PDF or paste unstructured notes to generate operational
+                        intelligence.</p>
+                </div>
+                <div class="panel-body">
+                    <div class="ingestion-grid">
+
+                        <!-- LEFT: Token + Upload -->
+                        <div class="ingestion-left">
+
+                            <div class="form-group">
+                                <label for="hf-token" class="form-label">
+                                    <span class="label-icon">🔑</span>
+                                    Access Token
+                                    <span class="label-hint">Local Mode</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="password" id="hf-token" class="form-input"
+                                        placeholder="hf_xxxxxxxxxxxx" autocomplete="off" spellcheck="false" />
+                                    <button type="button" class="toggle-visibility" id="toggle-token"
+                                        aria-label="Toggle token visibility" title="Show / hide token">
+                                        <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <span class="label-icon">📤</span>
+                                    Upload Operational PDF
+                                    <span class="label-hint">Optional</span>
+                                </label>
+                                <div class="upload-zone" id="upload-zone" role="button" tabindex="0"
+                                    aria-label="Upload PDF — click or drag and drop">
+                                    <input type="file" id="pdf-input" accept=".pdf" hidden aria-hidden="true" />
+                                    <div class="upload-zone-inner">
+                                        <span class="upload-icon">📄</span>
+                                        <p class="upload-label">Click or drag &amp; drop a PDF</p>
+                                        <p class="upload-sub">Invoices · Schedules · Store Logs</p>
+                                    </div>
+                                </div>
+                                <div id="upload-status" class="upload-status" hidden>
+                                    <span>✅</span>
+                                    <span id="upload-filename" class="upload-status-name"></span>
+                                    <button type="button" id="upload-clear" class="upload-clear"
+                                        aria-label="Remove file">✕</button>
+                                </div>
+                            </div>
+
+                        </div><!-- /ingestion-left -->
+
+                        <!-- RIGHT: Textarea + Controls -->
+                        <div class="ingestion-right">
+
+                            <div class="form-group" style="flex:1">
+                                <label for="data-feed" class="form-label">
+                                    <span class="label-icon">📝</span>
+                                    Unstructured Data Feed
+                                    <span class="label-hint" id="feed-source-badge" hidden>Auto-populated</span>
+                                </label>
+                                <textarea id="data-feed" class="form-textarea" rows="10"
+                                    placeholder="Paste raw operational notes, manager logs, shift data — or upload a PDF to auto-populate…"
+                                    spellcheck="false">Manager note: Foot traffic went crazy between 5 PM and 8 PM today. Sai wants a leave tomorrow, and compliance says we shouldn't breach overtime limits.</textarea>
+                            </div>
+
+                            <div id="input-error" class="error-message" role="alert" aria-live="polite" hidden></div>
+
+                            <button id="process-btn" class="process-btn" type="button"
+                                aria-label="Process operational data and generate intelligence">
+                                <span class="btn-content">
+                                    <span class="btn-icon">✨</span> Process Intelligence
+                                </span>
+                                <span class="btn-loader" aria-hidden="true" hidden>
+                                    <span class="spinner"></span> Analysing…
+                                </span>
+                            </button>
+
+                        </div><!-- /ingestion-right -->
+
+                    </div><!-- /ingestion-grid -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ── TAB 2: Operational Insights ── -->
+        <section class="tab-panel" id="panel-insights" role="tabpanel" aria-labelledby="tab-insights">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title"><span class="panel-icon">📊</span> Curated Operational Insights</h2>
+                    <div class="panel-header-actions">
+                        <button id="copy-btn" class="icon-btn" title="Copy to clipboard" aria-label="Copy insights"
+                            hidden>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            Copy
+                        </button>
+                    </div>
+                    <p class="panel-description">AI-structured intelligence derived from your operational data.</p>
+                </div>
+                <div class="panel-body">
+                    <div id="output-area" class="output-content" aria-live="polite">
+                        <div class="placeholder-state">
+                            <div class="placeholder-icon">🧠</div>
+                            <p class="placeholder-title">Awaiting Data Feed</p>
+                            <p class="placeholder-body">Process your data in the <strong>Data Ingestion</strong> tab to
+                                generate refined intelligence.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── TAB 3: Foot Traffic Analytics ── -->
+        <section class="tab-panel" id="panel-traffic" role="tabpanel" aria-labelledby="tab-traffic">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title"><span class="panel-icon">📈</span> Foot Traffic Analytics</h2>
+                    <p class="panel-description">Hourly customer density index — Medak Branch · 16 Jul 2025</p>
+                </div>
+                <div class="panel-body">
+
+                    <!-- Simulation Dataset Selector -->
+                    <div class="simulation-selector-wrapper" style="margin-bottom: var(--space-md);">
+                        <label for="simulation-mode" class="form-label" style="margin-bottom: 6px;">
+                            <span class="label-icon">📊</span> Select Simulation Dataset Mode
+                        </label>
+                        <select id="simulation-mode" class="form-input"
+                            style="width: auto; min-width: 320px; font-weight: 500;">
+                            <option value="dataset-a">Dataset A:  Peak Operations Log (July 17)</option>
+                            <option value="dataset-b">Dataset B: External HR / Candidate Profile Mode</option>
+                        </select>
+                    </div>
+
+                    <!-- Chart Card -->
+                    <div class="traffic-chart-card">
+                        <div class="chart-header">
+                            <span class="chart-title">Store Occupancy Index (8 AM – 10 PM)</span>
+                            <div class="chart-legend">
+                                <span class="legend-item"><span class="legend-dot dot-normal"></span>Normal</span>
+                                <span class="legend-item"><span class="legend-dot dot-peak"></span>Peak Zone</span>
+                            </div>
+                        </div>
+                        <div class="chart-wrap">
+                            <svg class="traffic-svg" viewBox="0 0 800 275" xmlns="http://www.w3.org/2000/svg" role="img"
+                                aria-label="Foot traffic bar chart showing peak hours 5PM to 8PM">
+                                <defs>
+                                    <linearGradient id="normalGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.95" />
+                                        <stop offset="100%" stop-color="#0d9488" stop-opacity="0.55" />
+                                    </linearGradient>
+                                    <linearGradient id="peakGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#fb923c" stop-opacity="0.95" />
+                                        <stop offset="100%" stop-color="#dc2626" stop-opacity="0.7" />
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Peak zone background -->
+                                <rect x="490" y="18" width="196" height="224" fill="rgba(251,146,60,0.06)" rx="4" />
+
+                                <!-- Grid lines -->
+                                <line x1="48" y1="20" x2="778" y2="20" stroke="rgba(255,255,255,0.07)"
+                                    stroke-width="1" />
+                                <line x1="48" y1="76" x2="778" y2="76" stroke="rgba(255,255,255,0.05)"
+                                    stroke-width="1" />
+                                <line x1="48" y1="131" x2="778" y2="131" stroke="rgba(255,255,255,0.05)"
+                                    stroke-width="1" />
+                                <line x1="48" y1="187" x2="778" y2="187" stroke="rgba(255,255,255,0.05)"
+                                    stroke-width="1" />
+                                <line x1="48" y1="242" x2="778" y2="242" stroke="rgba(255,255,255,0.10)"
+                                    stroke-width="1" />
+
+                                <!-- Y-axis labels -->
+                                <text x="44" y="24" class="chart-axis" text-anchor="end">100%</text>
+                                <text x="44" y="80" class="chart-axis" text-anchor="end">75%</text>
+                                <text x="44" y="135" class="chart-axis" text-anchor="end">50%</text>
+                                <text x="44" y="191" class="chart-axis" text-anchor="end">25%</text>
+
+                                <!-- Bars (x = 52 + i*48 + 5, barW=38) -->
+                                <!-- i=0  8A  val=12 h=27  y=215 -->
+                                <rect class="bar-fill" x="57" y="215" width="38" height="27" fill="url(#normalGrad)"
+                                    rx="3">
+                                    <title>8 AM: 12%</title>
+                                </rect>
+                                <text x="76" y="258" class="chart-x" text-anchor="middle">8A</text>
+                                <!-- i=1  9A  val=22 h=49  y=193 -->
+                                <rect class="bar-fill" x="105" y="193" width="38" height="49" fill="url(#normalGrad)"
+                                    rx="3" style="animation-delay:.05s">
+                                    <title>9 AM: 22%</title>
+                                </rect>
+                                <text x="124" y="258" class="chart-x" text-anchor="middle">9A</text>
+                                <!-- i=2  10A val=35 h=78  y=164 -->
+                                <rect class="bar-fill" x="153" y="164" width="38" height="78" fill="url(#normalGrad)"
+                                    rx="3" style="animation-delay:.10s">
+                                    <title>10 AM: 35%</title>
+                                </rect>
+                                <text x="172" y="258" class="chart-x" text-anchor="middle">10A</text>
+                                <!-- i=3  11A val=42 h=93  y=149 -->
+                                <rect class="bar-fill" x="201" y="149" width="38" height="93" fill="url(#normalGrad)"
+                                    rx="3" style="animation-delay:.15s">
+                                    <title>11 AM: 42%</title>
+                                </rect>
+                                <text x="220" y="258" class="chart-x" text-anchor="middle">11A</text>
+                                <!-- i=4  12P val=55 h=122 y=120 -->
+                                <rect class="bar-fill" x="249" y="120" width="38" height="122" fill="url(#normalGrad)"
+                                    rx="3" style="animation-delay:.20s">
+                                    <title>12 PM: 55%</title>
+                                </rect>
+                                <text x="268" y="258" class="chart-x" text-anchor="middle">12P</text>
+                                <!-- i=5  1P  val=60 h=133 y=109 -->
+                                <rect class="bar-fill" x="297" y="109" width="38" height="133" fill="url(#normalGrad)"
+                                    rx="3" style="animation-delay:.25s">
+                                    <title>1 PM: 60%</title>
+                                </rect>
+                                <text x="316" y="258" class="chart-x" text-anchor="middle">1P</text>
+                                <!-- i=6  2P  val=52 h=115 y=127 -->
+                                <rect class="bar-fill" x="345" y="127" width="38" height="115" fill="url(#normalGrad)"
+                                    rx="3" style="animation-delay:.30s">
+                                    <title>2 PM: 52%</title>
+                                </rect>
+                                <text x="364" y="258" class="chart-x" text-anchor="middle">2P</text>
+                                <!-- i=7  3P  val=48 h=107 y=135 -->
+                                <rect class="bar-fill" x="393" y="135" width="38" height="107" fill="url(#normalGrad)"
+                                    rx="3" style="animation-delay:.35s">
+                                    <title>3 PM: 48%</title>
+                                </rect>
+                                <text x="412" y="258" class="chart-x" text-anchor="middle">3P</text>
+                                <!-- i=8  4P  val=68 h=151 y=91  -->
+                                <rect class="bar-fill" x="441" y="91" width="38" height="151" fill="url(#normalGrad)"
+                                    rx="3" style="animation-delay:.40s">
+                                    <title>4 PM: 68%</title>
+                                </rect>
+                                <text x="460" y="258" class="chart-x" text-anchor="middle">4P</text>
+                                <!-- i=9  5P  val=87 h=193 y=49  PEAK -->
+                                <rect class="bar-fill" x="489" y="49" width="38" height="193" fill="url(#peakGrad)"
+                                    rx="3" style="animation-delay:.45s">
+                                    <title>5 PM: 87% 🔴 PEAK</title>
+                                </rect>
+                                <text x="508" y="258" class="chart-x chart-x-peak" text-anchor="middle">5P</text>
+                                <!-- i=10 6P  val=95 h=211 y=31  PEAK -->
+                                <rect class="bar-fill" x="537" y="31" width="38" height="211" fill="url(#peakGrad)"
+                                    rx="3" style="animation-delay:.50s">
+                                    <title>6 PM: 95% 🔴 PEAK</title>
+                                </rect>
+                                <text x="556" y="258" class="chart-x chart-x-peak" text-anchor="middle">6P</text>
+                                <!-- i=11 7P  val=92 h=204 y=38  PEAK -->
+                                <rect class="bar-fill" x="585" y="38" width="38" height="204" fill="url(#peakGrad)"
+                                    rx="3" style="animation-delay:.55s">
+                                    <title>7 PM: 92% 🔴 PEAK</title>
+                                </rect>
+                                <text x="604" y="258" class="chart-x chart-x-peak" text-anchor="middle">7P</text>
+                                <!-- i=12 8P  val=78 h=173 y=69  PEAK -->
+                                <rect class="bar-fill" x="633" y="69" width="38" height="173" fill="url(#peakGrad)"
+                                    rx="3" style="animation-delay:.60s">
+                                    <title>8 PM: 78% 🔴 PEAK</title>
+                                </rect>
+                                <text x="652" y="258" class="chart-x chart-x-peak" text-anchor="middle">8P</text>
+                                <!-- i=13 9P  val=38 h=84  y=158 -->
+                                <rect class="bar-fill" x="681" y="158" width="38" height="84" fill="url(#normalGrad)"
+                                    rx="3" style="animation-delay:.65s">
+                                    <title>9 PM: 38%</title>
+                                </rect>
+                                <text x="700" y="258" class="chart-x" text-anchor="middle">9P</text>
+                                <!-- i=14 10P val=18 h=40  y=202 -->
+                                <rect class="bar-fill" x="729" y="202" width="38" height="40" fill="url(#normalGrad)"
+                                    rx="3" style="animation-delay:.70s">
+                                    <title>10 PM: 18%</title>
+                                </rect>
+                                <text x="748" y="258" class="chart-x" text-anchor="middle">10P</text>
+
+                                <!-- Peak label -->
+                                <text x="588" y="14" class="chart-peak-label" text-anchor="middle">⬆ Peak Zone</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Metric Grid -->
+                    <div class="metric-grid">
+                        <div class="metric-card metric-time">
+                            <div class="metric-icon">⏱️</div>
+                            <div class="metric-value">5:00 PM – 8:00 PM</div>
+                            <div class="metric-label">Peak Traffic Window</div>
+                        </div>
+                        <div class="metric-card metric-density">
+                            <div class="metric-icon">🔴</div>
+                            <div class="metric-value">87% <span class="metric-tag">High Volatility</span></div>
+                            <div class="metric-label">Hourly Customer Density Index</div>
+                        </div>
+                        <div class="metric-card metric-staff">
+                            <div class="metric-icon">🏪</div>
+                            <div class="metric-value">4 Lanes Active</div>
+                            <div class="metric-label">Recommended Front-End Cashiers</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== SUCCESS TOAST ===== -->
+    <div id="success-toast" class="success-toast" hidden>
+        <span class="toast-check">✅</span>
+        <div class="toast-body">
+            <p class="toast-title">Data integrated successfully!</p>
+            <p class="toast-sub">Switch tabs to view <strong>Insights</strong> or <strong>Foot Traffic</strong>.</p>
+        </div>
+        <button id="toast-close" class="toast-close" aria-label="Dismiss notification">✕</button>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <p>ResolvPulse AI &mdash; Local Intelligence Engine &middot; Medak, Telangana &middot;
+            <code>Offline · No API calls</code>
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
